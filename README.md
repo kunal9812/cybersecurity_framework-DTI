@@ -12,7 +12,7 @@ framework/
 ├── main.py                    ← Run this to see the full demo
 ├── visualize.py               ← Chart generation
 ├── requirements.txt           ← Python packages needed
-├── data/                      ← Put NSL-KDD files here (optional)
+├── data/                      ← NSL-KDD
 ├── results/                   ← Charts are saved here (auto-created)
 └── src/
     ├── data_loader.py         ← Loads NSL-KDD or generates synthetic data
