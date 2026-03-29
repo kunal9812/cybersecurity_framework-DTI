@@ -54,29 +54,6 @@ pip install -r requirements.txt
 python main.py
 ```
 
-That's it! The demo uses synthetic data by default, so no dataset download needed.
-
----
-
-## 📊 Using the Real NSL-KDD Dataset (Optional but Recommended)
-
-The real dataset gives more realistic results. To use it:
-
-1. Download `KDDTrain+.txt` and `KDDTest+.txt` from:
-   https://www.unb.ca/cic/datasets/nsl.html
-
-2. Place them in the `data/` folder
-
-3. In `main.py`, change the data loading section:
-```python
-X_train, X_test, y_train, y_test, scaler = load_nsl_kdd(
-    train_path="data/KDDTrain+.txt",
-    test_path="data/KDDTest+.txt"
-)
-```
-
----
-
 ## 🧠 What Each Component Does
 
 ### 1. `data_loader.py` — Data Preprocessing
@@ -164,29 +141,3 @@ And 5 charts in `results/`:
 
 ---
 
-## 🔧 Tweaking Parameters
-
-Key parameters to experiment with in `main.py`:
-
-```python
-# Trust weights (must sum to 1.0)
-trust_alpha = 0.40   # How much behavioral trust matters
-trust_beta  = 0.35   # How much reputation matters
-trust_gamma = 0.25   # How much data integrity matters
-
-# Attack strength
-epsilon = 0.10       # FGSM perturbation size (larger = stronger attack)
-n_steps = 40         # PGD iterations (more = stronger attack)
-
-# Poisoning
-poison_rate = 0.15   # 15% of training data corrupted
-```
-
----
-
-## 📚 Key Paper References Implemented
-- Trust formula (Eq. 1): `trust_scoring.py → TrustScoringEngine`
-- Table II (trust thresholds): `trust_scoring.py → _trust_to_decision()`
-- Fig. 1 (adaptive cycle): `adaptive_learning.py → AdaptiveNeuralUpdater`
-- Fig. 2 (architecture): `defense_framework.py → AdaptiveTrustAwareFramework`
-- Fig. 3 (trust components): `trust_scoring.py → compute_trust_score()`
