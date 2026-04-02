@@ -45,6 +45,11 @@ This framework implements the research paper **"Enhancing Cybersecurity Resilien
 | `metrics_comparison.png` | Accuracy / F1 / Precision / Recall — with and without defense |
 | `trust_components.png` | Breakdown of Behavioral, Reputation, and Integrity trust scores |
 
+![Attack Success Rate Comparison](results/asr_comparison.png)
+![Trust Score Distribution](results/trust_distribution.png)
+![Adaptive vs Static Model](results/adaptive_vs_static.png)
+![Metrics Comparison](results/metrics_comparison.png)
+![Trust Components](results/trust_components.png)
 ---
 
 ## 🧠 Architecture Overview
