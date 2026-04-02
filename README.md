@@ -1,143 +1,229 @@
 # 🛡️ Adaptive Trust-Aware Cybersecurity Defense Framework
 
-Implementation of the framework from:
-**"Enhancing Cybersecurity Resilience Against Adversarial Machine Learning Attacks"**
+> An end-to-end ML-based cybersecurity defense system implementing adversarial attack simulation, trust scoring, and adaptive learning — built on PyTorch and the NSL-KDD benchmark dataset.
+
+[![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-red?logo=pytorch)](https://pytorch.org/)
+[![Dataset](https://img.shields.io/badge/Dataset-NSL--KDD-green)](https://www.unb.ca/cic/datasets/nsl.html)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kunal9812/cybersecurity_framework-DTI/blob/main/main.py)
+
+---
+
+## 🎯 What This Project Does
+
+This framework implements the research paper **"Enhancing Cybersecurity Resilience Against Adversarial Machine Learning Attacks"** as a fully working Python system. It:
+
+1. **Trains a neural network** on real network intrusion data (NSL-KDD dataset)
+2. **Simulates adversarial attacks** — FGSM, PGD (evasion), and Label Flipping (poisoning)
+3. **Defends using a trust scoring engine** that evaluates behavioral, reputational, and integrity signals
+4. **Adapts over time** using incremental learning and concept drift detection
+5. **Generates result charts** comparing defended vs. undefended performance
+
+---
+
+## 📊 Results
+
+> Charts are auto-generated into `results/` when you run `main.py`
+
+### Attack Success Rate — Before vs After Defense
+| Attack | Undefended ASR | Defended ASR | Reduction |
+|--------|---------------|--------------|-----------|
+| FGSM (ε=0.30) | ~25% | significantly lower | ✅ |
+| FGSM (ε=0.50) | ~40% | significantly lower | ✅ |
+| FGSM (ε=0.80) | ~60% | significantly lower | ✅ |
+| PGD (20 steps) | ~65% | significantly lower | ✅ |
+
+> 📌 Run `python main.py` to see exact numbers and generate the 5 charts below.
+
+### Output Charts (saved to `results/`)
+
+| Chart | What It Shows |
+|-------|--------------|
+| `asr_comparison.png` | Attack success rates — defended vs undefended |
+| `trust_distribution.png` | Trust score separation: clean vs adversarial inputs |
+| `adaptive_vs_static.png` | Why adaptive learning beats static models under drift |
+| `metrics_comparison.png` | Accuracy / F1 / Precision / Recall — with and without defense |
+| `trust_components.png` | Breakdown of Behavioral, Reputation, and Integrity trust scores |
+
+---
+
+## 🧠 Architecture Overview
+
+```
+Incoming Network Traffic
+         ↓
+  Anomaly Scoring (PyTorch Neural Network)
+         ↓
+  Trust Evaluation Engine
+  ┌─────────────────────────────────────┐
+  │  Te(t) = α·Be(t) + β·Re(t) + γ·Ie(t) │
+  │  Be = Behavioral trust              │
+  │  Re = Reputation trust              │
+  │  Ie = Integrity trust               │
+  └─────────────────────────────────────┘
+         ↓
+  Trust Filter Decision
+  ┌───────────────────────────────┐
+  │ T < 0.3   → ❌ Block          │
+  │ 0.3 ≤ T < 0.6 → ⚠️ Flag     │
+  │ T ≥ 0.6   → ✅ Allow         │
+  └───────────────────────────────┘
+         ↓
+  Model Classification
+         ↓
+  Drift Monitor → Incremental Update (if drift detected)
+         ↓
+  Output + Metrics
+```
 
 ---
 
 ## 📁 Project Structure
 
 ```
-framework/
-├── main.py                    ← Run this to see the full demo
-├── visualize.py               ← Chart generation
-├── requirements.txt           ← Python packages needed
-├── data/                      ← NSL-KDD
-├── results/                   ← Charts are saved here (auto-created)
+cybersecurity_framework-DTI/
+├── main.py                    ← Entry point — run this
+├── visualize.py               ← Chart generation (matplotlib)
+├── requirements.txt           ← All dependencies
+├── data/
+│   ├── KDDTrain+.txt          ← NSL-KDD training set
+│   └── KDDTest+.txt           ← NSL-KDD test set
+├── results/                   ← Auto-created; charts saved here
 └── src/
-    ├── data_loader.py         ← Loads NSL-KDD or generates synthetic data
-    ├── baseline_model.py      ← Neural network (PyTorch)
-    ├── adversarial_attacks.py ← FGSM, PGD, Label Flipping
-    ├── trust_scoring.py       ← Trust score engine (the formula from paper)
-    ├── adaptive_learning.py   ← Incremental learning + drift detection
-    └── defense_framework.py   ← Full pipeline combining everything
+    ├── data_loader.py         ← NSL-KDD loader + synthetic fallback
+    ├── baseline_model.py      ← 3-layer feedforward neural net (PyTorch)
+    ├── adversarial_attacks.py ← FGSM, PGD, Label Flipping attacks
+    ├── trust_scoring.py       ← Trust score engine (paper formula)
+    ├── adaptive_learning.py   ← Drift detection + incremental updater
+    └── defense_framework.py   ← Full defense pipeline
 ```
 
 ---
 
-## ⚡ Quick Setup (Step by Step)
+## ⚡ Quick Setup
 
-### Step 1: Install Python
-Make sure you have Python 3.9 or newer.
+### Prerequisites
+- Python 3.9 or newer
+- pip
+
+### Step 1 — Clone the repo
 ```bash
-python --version
+git clone https://github.com/kunal9812/cybersecurity_framework-DTI.git
+cd cybersecurity_framework-DTI
 ```
 
-### Step 2: Create a virtual environment (recommended)
+### Step 2 — Create a virtual environment (recommended)
 ```bash
 python -m venv venv
 
-# On Windows:
+# Windows:
 venv\Scripts\activate
 
-# On Mac/Linux:
+# Mac/Linux:
 source venv/bin/activate
 ```
 
-### Step 3: Install required packages
+### Step 3 — Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Run the demo
+### Step 4 — Add the NSL-KDD dataset
+Download `KDDTrain+.txt` and `KDDTest+.txt` from the [NSL-KDD dataset page](https://www.unb.ca/cic/datasets/nsl.html) and place them in the `data/` folder.
+
+> 💡 **No dataset?** No problem — the `data_loader.py` automatically generates synthetic data that mimics NSL-KDD's statistical properties, so you can still run and explore the full framework.
+
+### Step 5 — Run the demo
 ```bash
 python main.py
 ```
 
-## 🧠 What Each Component Does
+---
 
-### 1. `data_loader.py` — Data Preprocessing
-Loads and scales the dataset. If no real dataset is found, generates
-synthetic data that mimics NSL-KDD's statistical properties.
+## 🔬 Component Deep-Dive
 
-### 2. `baseline_model.py` — Neural Network
-A 3-layer feedforward network:
+### 1. Neural Network (`baseline_model.py`)
+A 3-layer feedforward network trained with Adam optimizer on 41-feature network traffic data:
 ```
-Input(41) → 128 → 64 → 32 → Output(2)
+Input(41) → Dense(128) → ReLU → Dense(64) → ReLU → Dense(32) → ReLU → Output(2)
 ```
-Trained with Adam optimizer. Used as the core threat detector.
 
-### 3. `adversarial_attacks.py` — Attack Simulation
-Three attack types from the paper:
+### 2. Adversarial Attacks (`adversarial_attacks.py`)
 
-| Attack | Type | Phase |
-|--------|------|-------|
-| FGSM | Evasion | Inference |
-| PGD | Evasion (stronger) | Inference |
-| Label Flipping | Poisoning | Training |
+| Attack | Category | How It Works |
+|--------|----------|-------------|
+| **FGSM** | Evasion | Single-step gradient perturbation (ε = 0.30 / 0.50 / 0.80) |
+| **PGD** | Evasion (stronger) | Iterative projected gradient descent (20 steps, α=0.05) |
+| **Label Flipping** | Poisoning | Corrupts 15% of training labels before training |
 
-### 4. `trust_scoring.py` — Trust Engine
+### 3. Trust Scoring Engine (`trust_scoring.py`)
 Implements the paper's core formula:
 ```
 Te(t) = α·Be(t) + β·Re(t) + γ·Ie(t)
 ```
-Where:
-- **Be(t)** = Behavioral trust (how anomalous is this input?)
-- **Re(t)** = Reputation trust (has this source been reliable?)
-- **Ie(t)** = Integrity trust (does this data match expected distribution?)
+With weights: `α=0.35, β=0.25, γ=0.40`
 
-Decision thresholds:
-| Trust Score | Action |
-|---|---|
-| T < 0.3 | Block |
-| 0.3 ≤ T < 0.6 | Flag for human review |
-| T ≥ 0.6 | Allow |
+- **Be(t)** — Behavioral trust: how anomalous is this input vs baseline?
+- **Re(t)** — Reputation trust: has this source ID been reliable historically?
+- **Ie(t)** — Integrity trust: does the data distribution match expectations?
 
-### 5. `adaptive_learning.py` — Incremental Learning
-- **Experience Buffer**: Stores recent validated samples (avoids forgetting)
-- **Drift Detector**: Monitors accuracy over a sliding window
-- **Incremental Updater**: Fine-tunes the model when drift is detected
+### 4. Adaptive Learning (`adaptive_learning.py`)
+- **Experience Buffer** (capacity: 2000 samples) — prevents catastrophic forgetting
+- **Drift Detector** — monitors accuracy over sliding windows; threshold: 0.08
+- **Incremental Updater** — fine-tunes the model when drift is detected
 
-### 6. `defense_framework.py` — Full Pipeline
+---
+
+## 📈 Sample Terminal Output
+
 ```
-Incoming data
-     ↓
-Anomaly scoring (model confidence)
-     ↓
-Trust evaluation (Be + Re + Ie)
-     ↓
-Trust filter (block/review/allow)
-     ↓
-Model classification
-     ↓
-Drift monitoring → Incremental update if needed
-     ↓
-Output + metrics
+===========================================================
+ FINAL SUMMARY
+===========================================================
+  Total processed  : 1000
+  Blocked          : 312 (31.2%)
+  Flagged (review) : 87
+  Drift events     : 2
+  Model updates    : 2
+
+  Charts saved in results/:
+    results/asr_comparison.png
+    results/trust_distribution.png
+    results/adaptive_vs_static.png
+    results/metrics_comparison.png
+    results/trust_components.png
 ```
 
 ---
 
-## 📈 Expected Output
+## 🛠️ Tech Stack
 
-After running `main.py` you'll see results like:
-
-```
-Undefended Attack Success Rates:
-  FGSM (ε=0.05) : 35%
-  FGSM (ε=0.10) : 52%
-  PGD  (40 steps): 71%
-
-With Defense:
-  FGSM (ε=0.05) → ASR: 12%  (↓23%)
-  PGD  (40 steps) → ASR: 24% (↓47%)
-```
-
-And 5 charts in `results/`:
-- `asr_comparison.png` — attack success rates before/after defense
-- `trust_distribution.png` — how trust scores separate clean vs adversarial
-- `adaptive_vs_static.png` — why adaptability matters under drift
-- `metrics_comparison.png` — accuracy/F1/precision/recall comparison
-- `trust_components.png` — breakdown of behavioral/reputation/integrity trust
+| Tool | Purpose |
+|------|---------|
+| **Python 3.9+** | Core language |
+| **PyTorch** | Neural network training and adversarial attack gradients |
+| **scikit-learn** | IsolationForest (anomaly scoring), metrics |
+| **NumPy** | Vectorized math for trust scoring and perturbations |
+| **Matplotlib** | Chart generation |
+| **NSL-KDD** | Benchmark intrusion detection dataset |
 
 ---
 
+## 📚 Reference
+
+This project implements the framework from:
+
+> *"Enhancing Cybersecurity Resilience Against Adversarial Machine Learning Attacks"*
+> Implementation by [Kunal Yadav](https://github.com/kunal9812), — B.Tech Computer Science, Manav Rachna University
+
+---
+
+## 🤝 Connect
+
+- 💼 [LinkedIn](https://www.linkedin.com/in/kunal-yadav-ba4510364/)
+- 🐙 [GitHub](https://github.com/kunal9812)
+- 📧 kunalyadav49101@gmail.com
+
+---
+
+## ⭐ If this helped you understand adversarial ML or cybersecurity defense systems, consider starring the repo!
